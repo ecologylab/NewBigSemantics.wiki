@@ -1,4 +1,4 @@
-# BigSemantics 2.0 in JavaScript
+# New BigSemantics API, in JavaScript
 
 Note: Currently, officially we only support Chrome.
 
@@ -91,7 +91,7 @@ Parameters:
 
 ## Implementations
 
-There are three major implementations that clients can use:
+There are three major implementations of <code>IBigSemantics</code> that clients can use:
 
 #### BSService(serviceLocation, options)
 
