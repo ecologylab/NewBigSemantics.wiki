@@ -10,7 +10,7 @@ Assuming that your application wants to use the BigSemantics Web Service to extr
 var bs = new BSService(); // can also be BSExtension or BSAutoSwitch
 bs.onReady(function(err, bs) {
   if (err) {
-    console.warn("Cannot initialize BigSemantics: %O", err);
+    console.warn("Cannot initialize BigSemantics: ", err);
     return;
   }
 
@@ -18,14 +18,14 @@ bs.onReady(function(err, bs) {
   var options = {};
   bs.loadMetadata(url, options, function(err, result) {
     if (err) {
-      console.warn("Failed to load metadata: %O", err);
+      console.warn("Failed to load metadata: ", err);
       return;
     }
 
     var metadata = result.metadata;
     var mmd = result.mmd;
-    console.log("Metadata received: %O", metadata);
-    console.log("Accompanying meta-metadata: %O", mmd);
+    console.log("Metadata received: ", metadata);
+    console.log("Accompanying meta-metadata: ", mmd);
   });
 });
 ```
