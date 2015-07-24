@@ -53,6 +53,7 @@ Loads semantics information (or ''metadata'') from document indicated by <code>l
 * <code>options</code>: An object containing additional options. Currently supported options:
     * <code>mmd</code>: An prepared meta-metadata object which will be used for extraction. This skips the normal meta-metadata lookup process.
     * <code>mmdName</code>: A meta-metadata name. The meta-metadata object with this name will be looked up in the repository, and used for extraction. This skips the normal meta-metadata lookup process.
+    * <code>page</code>: The DOM of the target document. This will skip the normal document downloading process. **Note: this option will be ignored if you are using <code>BSService</code> (that is, delegating to the BigSemantics Web Service).**
 * <code>callback</code>: Callback function to receive results. Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>result</code>: An object containing **both metadata and corresponding meta-metadata**, in two fields <code>metadata</code> and <code>mmd</code> respectively. <code>null</code> if errors happened.
@@ -88,7 +89,26 @@ Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>canonicalLocation</code>: The result canonical location. <code>null</code> if errors happened.
 
+## Implementations
 
+There are three major implementations that clients can use:
 
+#### BSService(serviceLocation, options)
 
+Delegates to the BigSemantics Web Service. Constructor parameters:
+* <code>serviceLocation</code>: An object indicating where to find the BigSemantics Web Service. Use <code>null</code> to indicate the default location. If not <code>null</code>, you need to specify the following fields:
+    * <code>host</code>: The host name.
+    * <code>port</code>: The normal HTTP port (e.g. 80).
+    * <code>securePort</code>: The secure HTTP port (e.g. 443).
+* <code>options</code>: An object containing additional options. No particular options supported now.
 
+#### BSExtension(extensionId, options)
+
+Delegates to a BigSemantics-powered Chrome Extension. Constructor parameters:
+* <code>extensionId</code>: A string indicating which extension to use. Can be undefined or null when used in content script (in which case the extension containing this content script will be used).
+* <code>options</code>: An object containing additional options. Currently supported options:
+    * <code>extractor</code>: A function that will be used for extraction when necessary. The default extractor is a function named as ''extractMetadata''. It is rare that you will need to implement your own extractor.
+
+#### BSAutoSwitch(extensionId, serviceLocation, options)
+
+Delegates to an extension if installed, otherwise delegates to an instance of the BigSemantics Web Service. Constructor parameters are the same as described in <code>BSService</code> and <code>BSExtension</code>.
