@@ -7,7 +7,7 @@ Note: Currently, officially we only support Chrome.
 Assuming that your application wants to use the BigSemantics Web Service to extract semantic information:
 
 ```javascript
-var bs = new BSService();
+var bs = new BSService(); // can also be BSExtension or BSAutoSwitch
 bs.onReady(function(err, bs) {
   if (err) {
     console.warn("Cannot initialize BigSemantics: %O", err);
@@ -48,7 +48,7 @@ Calls <code>callback</code> when the implementation is ready for use. Parameters
 
 #### loadMetadata(location, options, callback)
 
-Loads semantics information (or ''metadata'') from document indicated by <code>location</code>, and calls <code>callback</code> with results. Parameters:
+Loads semantics information (or *metadata*) from document indicated by <code>location</code>, and calls <code>callback</code> with results. Parameters:
 * <code>location</code>: The URL of the target document.
 * <code>options</code>: An object containing additional options. Currently supported options:
     * <code>mmd</code>: An prepared meta-metadata object which will be used for extraction. This skips the normal meta-metadata lookup process.
@@ -78,7 +78,7 @@ Looks up meta-metadata for specified <code>location</code> using the selector me
 
 #### canonicalizeLocation(location, options, callback)
 
-Reports the ''canonical'' form of the specified <code>location</code> using the location filter mechanism, through <code>callback</code>. The canonical form aims to provide a unique identifier for a document by removing session tracking parameters, anchors, and other parts from the original URL.
+Reports the *canonical form* of the specified <code>location</code> using the location filter mechanism, through <code>callback</code>. The canonical form aims to provide a unique identifier for a document by removing session tracking parameters, anchors, and other parts from the original URL.
 
 Note: by default, this method does not actually connect to the target document, thus does not handle redirections. The result is supposed to be an initial guess, usually used for hinting the type of many outlinks.
 
@@ -107,7 +107,7 @@ Delegates to the BigSemantics Web Service. Constructor parameters:
 Delegates to a BigSemantics-powered Chrome Extension. Constructor parameters:
 * <code>extensionId</code>: A string indicating which extension to use. Can be undefined or null when used in content script (in which case the extension containing this content script will be used).
 * <code>options</code>: An object containing additional options. Currently supported options:
-    * <code>extractor</code>: A function that will be used for extraction when necessary. The default extractor is a function named as ''extractMetadata''. It is rare that you will need to implement your own extractor.
+    * <code>extractor</code>: A function that will be used for extraction when necessary. The default extractor is a function named as <code>extractMetadata</code>. It is rare that you will need to implement your own extractor.
 
 #### BSAutoSwitch(extensionId, serviceLocation, options)
 
