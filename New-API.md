@@ -62,7 +62,7 @@ Loads semantics information (or *metadata*) from document indicated by <code>loc
 
 Loads meta-metadata with specified <code>name</code> from repository, and calls <code>callback</code> with result. Parameters:
 * <code>name</code>: The name of the meta-metadata type.
-* <code>options</code>: An object containing additional options. No specific options supported right now.
+* <code>options</code>: An object containing additional options. No particular options supported right now.
 * <code>callback</code>: Callback function to receive results. Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>mmd</code>: The result meta-metadata. <code>null</code> if errors happened.
@@ -71,7 +71,7 @@ Loads meta-metadata with specified <code>name</code> from repository, and calls 
 
 Looks up meta-metadata for specified <code>location</code> using the selector mechanism, and calls <code>callback</code> with result. Note that if there isn't a meta-metadata specifically authored for the target document, a generic meta-metadata (usually <code>rich_document</code>) will be used. Parameters:
 * <code>location</code>: The URL of the target document.
-* <code>options</code>: An object containing additional options. No specific options supported right now.
+* <code>options</code>: An object containing additional options. No particular options supported right now.
 * <code>callback</code>: Callback function to receive results. Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>mmd</code>: The result meta-metadata. <code>null</code> if errors happened.
@@ -84,7 +84,7 @@ Note: by default, this method does not actually connect to the target document, 
 
 Parameters:
 * <code>location</code>: The URL to be canonicalized
-* <code>options</code>: An object containing additional options. No specific options supported right now.
+* <code>options</code>: An object containing additional options. No particular options supported right now.
 * <code>callback</code>: Callback function to receive results. Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>canonicalLocation</code>: The result canonical location. <code>null</code> if errors happened.
