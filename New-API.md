@@ -112,3 +112,6 @@ Delegates to a BigSemantics-powered Chrome Extension. Constructor parameters:
 #### BSAutoSwitch(extensionId, serviceLocation, options)
 
 Delegates to an extension if installed, otherwise delegates to an instance of the BigSemantics Web Service. Constructor parameters are the same as described in <code>BSService</code> and <code>BSExtension</code>.
+
+Options:
+* <code>timeoutForExtension</code>: maximum time (in millisecond) to wait for detecting extension. The reason we have this option is that there is currently no synchronous way of detecting if an extension is installed. Instead, we have to wait for a message from the extension. Default value: 1000 (that is, 1 second). Note: if the user has the extension installed, the initialization process should finish much faster than this maximum timeout.
