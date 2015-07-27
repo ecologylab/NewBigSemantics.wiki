@@ -2,6 +2,12 @@
 
 Note: Currently, officially we only support Chrome.
 
+## Table of Contents
+
+- [Basic Usage](#Basic-Usage)
+- [Interface <code>IBigSemantics</code>](#Interface-IBigSemantics)
+- [Implementations](#Implementations)
+
 ## Basic Usage
 
 Assuming that your application wants to use the BigSemantics Web Service to extract semantic information:
