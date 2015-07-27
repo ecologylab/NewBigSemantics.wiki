@@ -65,6 +65,20 @@ Loads semantics information (or *metadata*) from document indicated by <code>loc
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>result</code>: An object containing **both metadata and corresponding meta-metadata**, in two fields <code>metadata</code> and <code>mmd</code> respectively. <code>null</code> if errors happened.
 
+#### loadInitialMetadata(location, options, callback)
+
+Loads the *initial* metadata from the document indicated by <code>location</code>.
+**No actual network accesses will happen (thus no redirections will be handled).**
+This operation only detects the type of the target location (using <code>selectMmd</code>) and applies location filters specified by the meta-metadata type, resulting in a *canonical URL* for the document.
+This canonical URL aims to provide a unique identifier for a document by removing session tracking parameters, anchors, and other parts from the original URL.
+
+Parameters:
+* <code>location</code>: The URL to the target document.
+* <code>options</code>: An object containing additional options. No particular options supported right now.
+* <code>callback</code>: Callback function to receive results. Parameters:
+    * <code>err</code>: Error object. <code>null</code> if no errors happened.
+    * <code>initialMetadata</code>: The result initial metadata. Contains at least 2 fields: <code>mm_name</code> and <code>location</code>. <code>null</code> if errors happened.
+
 #### loadMmd(name, options, callback)
 
 Loads meta-metadata with specified <code>name</code> from repository, and calls <code>callback</code> with result. Parameters:
@@ -82,19 +96,6 @@ Looks up meta-metadata for specified <code>location</code> using the selector me
 * <code>callback</code>: Callback function to receive results. Parameters:
     * <code>err</code>: Error object. <code>null</code> if no errors happened.
     * <code>mmd</code>: The result meta-metadata. <code>null</code> if errors happened.
-
-#### canonicalizeLocation(location, options, callback)
-
-Reports the *canonical form* of the specified <code>location</code> using the location filter mechanism, through <code>callback</code>. The canonical form aims to provide a unique identifier for a document by removing session tracking parameters, anchors, and other parts from the original URL.
-
-Note: by default, this method does not actually connect to the target document, thus does not handle redirections. The result is supposed to be an initial guess, usually used for hinting the type of many outlinks.
-
-Parameters:
-* <code>location</code>: The URL to be canonicalized
-* <code>options</code>: An object containing additional options. No particular options supported right now.
-* <code>callback</code>: Callback function to receive results. Parameters:
-    * <code>err</code>: Error object. <code>null</code> if no errors happened.
-    * <code>canonicalLocation</code>: The result canonical location. <code>null</code> if errors happened.
 
 ## Implementations
 
