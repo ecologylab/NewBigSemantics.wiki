@@ -4,10 +4,20 @@ Note: Currently, officially we only support Chrome.
 
 ## Table of Contents
 
-- [Basic Usage](#basic-usage)
-- [Interface <code>IBigSemantics</code>](#interface-ibigsemantics)
-- [Implementations](#implementations)
-- [Utilities](#utilities)
+  - [Basic Usage](#basic-usage)
+  - [Interface <code>IBigSemantics</code>](#interface-codeibigsemanticscode)
+      - [isReady()](#isready)
+      - [onReady(callback)](#onreadycallback)
+      - [loadMetadata(location, options, callback)](#loadmetadatalocation-options-callback)
+      - [loadInitialMetadata(location, options, callback)](#loadinitialmetadatalocation-options-callback)
+      - [loadMmd(name, options, callback)](#loadmmdname-options-callback)
+      - [selectMmd(location, options, callback)](#selectmmdlocation-options-callback)
+  - [Implementations](#implementations)
+      - [BSService(serviceLocation, options)](#bsserviceservicelocation-options)
+      - [BSExtension(extensionId, options)](#bsextensionextensionid-options)
+      - [BSAutoSwitch(extensionId, serviceLocation, options)](#bsautoswitchextensionid-servicelocation-options)
+  - [Utilities](#utilities)
+      - [BSUtils.unwrap(target)](#bsutilsunwraptarget)
 
 ## Basic Usage
 
