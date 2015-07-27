@@ -4,9 +4,10 @@ Note: Currently, officially we only support Chrome.
 
 ## Table of Contents
 
-- [Basic Usage](#Basic-Usage)
-- [Interface <code>IBigSemantics</code>](#Interface-IBigSemantics)
-- [Implementations](#Implementations)
+- [Basic Usage](#basic-usage)
+- [Interface <code>IBigSemantics</code>](#interface-ibigsemantics)
+- [Implementations](#implementations)
+- [Utilities](#utilities)
 
 ## Basic Usage
 
@@ -121,3 +122,30 @@ Delegates to an extension if installed, otherwise delegates to an instance of th
 
 Options:
 * <code>timeoutForExtension</code>: maximum time (in millisecond) to wait for detecting extension. The reason we have this option is that there is currently no synchronous way of detecting if an extension is installed. Instead, we have to wait for a message from the extension. Default value: 1000 (that is, 1 second). Note: if the user has the extension installed, the initialization process should finish much faster than this maximum timeout.
+
+## Utilities
+
+There are some useful utilities in <code>BSUtils.js</code>.
+
+#### BSUtils.unwrap(target)
+
+Sometimes an metadata object can be wrapped in another object.
+
+For example, an Amazon Product metadata object may take the form of
+
+```json
+{ "amazon_product": { "title": "...", "location": "...", ... } }
+```
+
+This form was used to convey type information along with metadata fields.
+However it is not required any more, since now every metadata object contains a 'mm_name' field which indicates its type:
+
+```json
+{ "mm_name": "amazon_product", "title": "...", "location": "...", ... }
+```
+
+This function helps existing code using the wrapped form obtain the unwrapped metadata.
+It inspects the input <code>target</code> in the following steps:
+- If <code>target</code> looks like a metadata object (that is, containing <code>mm_name</code> field), returns <code>target</code> unchanged.
+- Otherwise, goes through child fields of <code>target</code>, and returns the first child field that looks like a metadata object.
+- If no child fields look like a metadata object, returns <code>target</code> unchanged.
