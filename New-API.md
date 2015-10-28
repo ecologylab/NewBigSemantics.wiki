@@ -150,6 +150,11 @@ Constructor parameters:
 * <code>options</code>: Optional object that contains flags or configurations that can affect repository loading and/or serving. Currently the following options are supported:
     * <code>defaultDocumentType</code>: the default document type. By default, this is <code>rich_document</code>.
 
+Instance methods:
+* <code>RepoMan.loadMmd(name, options, callback)</code>: find meta-metadata by name.
+* <code>RepoMan.selectMmd(location, options, callback)</code>: find meta-metadata by location, using selectors.
+* <code>RepoMan.getDomainIntervals()</code>: return a table of minimum downloading intervals for domains, if specified in the repository.
+
 ## Utilities
 
 There are some useful utilities in <code>BSUtils.js</code>.
