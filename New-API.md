@@ -134,6 +134,22 @@ Delegates to an extension if installed, otherwise delegates to an instance of th
 Options:
 * <code>timeoutForExtension</code>: maximum time (in millisecond) to wait for detecting extension. The reason we have this option is that there is currently no synchronous way of detecting if an extension is installed. Instead, we have to wait for a message from the extension. Default value: 1000 (that is, 1 second). Note: if the user has the extension installed, the initialization process should finish much faster than this maximum timeout.
 
+## Core Classes
+
+Here are some core classes that you may find useful:
+
+#### RepoMan(repoSource, options)
+
+Meta-metadata repository manager.
+
+Constructor parameters:
+* <code>repoSource</code>: specification of where to load the meta-metadata repository. It should contain one of the following properties:
+    * <code>repo</code>: a JSON object representing the meta-metadata repository to load. This is the same JSON object resulted from deserializing the repository using SIMPL.
+    * <code>file</code>: a path to the file that contains the serialized meta-metadata repository in JSON. This only works in Node.JS, since you can't access local files in browser.
+    * <code>url</code>: a URL to the JSON document that contains the serialized meta-metadata repository, for example, <code>http://api.ecologylab.net/BigSemanticsService/mmdrepository.json</code>.
+* <code>options</code>: Optional object that contains flags or configurations that can affect repository loading and/or serving. Currently the following options are supported:
+    * <code>defaultDocumentType</code>: the default document type. By default, this is <code>rich_document</code>.
+
 ## Utilities
 
 There are some useful utilities in <code>BSUtils.js</code>.
