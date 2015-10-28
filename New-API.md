@@ -15,7 +15,7 @@ Note: Currently, officially we only support Chrome.
   - [Core Classes](#core-classes)
       - [RepoMan(repoSource, options)](#repomanreposource-options)
       - [RepoMan.loadMmd(name, options, callback)](#repomanloadmmdname-options-callback)
-      - [RepoMan.selectMmd(location, options, callback)](#repomanselectmmdname-options-callback)
+      - [RepoMan.selectMmd(location, options, callback)](#repomanselectmmdlocation-options-callback)
       - [RepoMan.getDomainIntervals()](#repomangetdomainintervals)
   - [Implementations](#implementations)
       - [BSService(serviceLocation, options)](#bsserviceservicelocation-options)
