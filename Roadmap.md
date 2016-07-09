@@ -2,7 +2,7 @@
 
 This document outlines roadmap for BigSemantics.
 
-## Alpha release
+## Alpha 1 release
 
   - Features:
     - [Web service](#TODO) for getting meta-metadata and extracting metadata, on Node.js
@@ -14,16 +14,25 @@ This document outlines roadmap for BigSemantics.
     - Service API doc
   - Merge current ```dev``` branch into ```master```. Use ```master``` as the main branch for collaborative development. Use branches only for releases and bug fixes.
 
-## Beta release
+## Alpha 2 release
 
+  - Wrapper development support
   - Improve logging coverage
   - Web service + dashboard interface for viewing logs (by task / worker) and statistics
   - Cache integration
   - Distributed downloader network performance tuning
+  - Improvement of documentation
+
+## Alpha 3 release
+
   - Extractor pipeline integration, including microdata extractor
   - Potential PhantomJS fault tolerance issues
   - Meta-metadata repository hosting and inheritance as a web service
   - Improvement of documentation
+
+## Beta release
+
+TBD
 
 ## Future release
 
