@@ -49,7 +49,7 @@ For all request, response should contain a serialized JSON object, with the foll
 - `repository`, `wrapper`, or `semantics`: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
 
 
-## All API endpoint
+## All API endpoints
 
 ♦ `/BigSemanticsService/repository.{json|jsonp}`, `/BigSemanticsService/mmdrepository.{json|jsonp}`
   + Method: GET
@@ -68,3 +68,5 @@ For all request, response should contain a serialized JSON object, with the foll
     + `url`, `uri`: The URL of the web resource that you want metadata for
     + `reload`: If specified, the service will ignore cache, re-download the resource, and re-extract metadata from it
   + Result: extracted semantics from the specified web resource, as a serialized JSON object
+
+TBD
