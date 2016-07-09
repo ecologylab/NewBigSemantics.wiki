@@ -17,7 +17,11 @@ function getMetadata(url, callbackName) {
   var encodedUrl = encodeURIComponent(url);
   var requestUrl = [
     serviceBase,
-    'metadata.jsonp?callback=',
+    'metadata.jsonp?aid=',
+    appId,
+    '&amp;rid=',
+    getUUID(),
+    '&amp;callback=',
     callbackName,
     '&amp;url=',
     encodedUrl
@@ -26,8 +30,8 @@ function getMetadata(url, callbackName) {
   requestElement.setAttribute('src', requestUrl);
 }
 
-function log(metadata) {
-  console.log("Metadata received: %O", metadata);
+function log(result) {
+  console.log("Result received: %O", result);
 }
 
 getMetadata('http://www.google.com', 'log');
