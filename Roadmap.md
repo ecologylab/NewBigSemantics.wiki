@@ -12,7 +12,7 @@ This document outlines roadmap for BigSemantics.
     - Design doc
     - Code style guide
     - Service API doc
-  - Merge current ```dev``` branch into ```master```. Use ```master``` as the main branch for collaborative development. Use branches only for releases and bug fixes.
+  - Merge current ```dev``` branch into ```master```. Use ```master``` as the main branch for collaborative development. Use branches only for releases and bug fixes for previous releases.
 
 ## Alpha 2 release
 
