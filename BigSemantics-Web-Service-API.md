@@ -1,6 +1,6 @@
 This document explains the BigSemantics Web Service API.
 
-**Note: In practice, you should use BigSemantics provided client library to communicate with a BigSemantics web service instance if possible, to keep things simple and stupid.**
+**Note: In practice, you should use BigSemantics provided client libraries to communicate with a BigSemantics web service instance if possible, to keep things simple and stupid.**
 
 ## Formats and common request parameters
 
