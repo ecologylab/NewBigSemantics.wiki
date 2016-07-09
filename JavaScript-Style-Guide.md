@@ -1,5 +1,3 @@
-# BigSemantics JavaScript Style Guide
-
 *Based on [Airbnb's JavaScript (ES5) Style Guide](https://github.com/airbnb/javascript/blob/master/es5/README.md) with modifications*
 
 ## Table of Contents
@@ -16,6 +14,7 @@
   1. [Whitespace](#whitespace)
   1. [Commas](#commas)
   1. [Semicolons](#semicolons)
+  1. [Lines](#lines)
   1. [Type Casting & Coercion](#type-casting--coercion)
   1. [Naming Conventions](#naming-conventions)
   1. [Accessors](#accessors)
@@ -858,6 +857,39 @@
     ```
 
     [Read more](http://stackoverflow.com/a/7365214/1712802).
+
+**[⬆ back to top](#table-of-contents)**
+
+
+## Lines
+
+  - Line width should be within 100.
+
+  - For long lines, find a meaningful way to break it into multiple lines.
+
+    ```javascript
+    // bad
+    var reqUrl = 'http://mysite/search?q=' + cleanedQuery + '&amp;session=' + sessionId + '&amp;lang=' + userLanguage + '&amp;profile=' + userId + '&amp;presentationMode=' + presentationMode + '&amp;countPerPage=' + countPerPage;
+
+    // good
+    var reqUrl = 'http://mysite/search?q=' + cleanedQuery
+                 + '&amp;session=' + sessionId
+                 + '&amp;lang=' + userLanguage
+                 + '&amp;profile=' + userId
+                 + '&amp;presentationMode=' + presentationMode
+                 + '&amp;countPerPage=' + countPerPage;
+
+    // bad
+    if (superLongConditionThatUnfortunatellyCannotBeShortened1 && superLongConditionThatUnfortunatellyCannotBeShortened2) {
+      // do something ...
+    }
+
+    // good
+    if (superLongConditionThatUnfortunatellyCannotBeShortened1
+        && superLongConditionThatUnfortunatellyCannotBeShortened2) {
+      // do something ...
+    }
+    ```
 
 **[⬆ back to top](#table-of-contents)**
 
