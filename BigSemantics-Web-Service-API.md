@@ -51,20 +51,18 @@ For all request, response should contain a serialized JSON object, with the foll
 
 ## All API endpoint
 
-**`/BigSemanticsService/repository.{json|jsonp}`, `/BigSemanticsService/mmdrepository.{json|jsonp}`**
+▶ `/BigSemanticsService/repository.{json|jsonp}`, `/BigSemanticsService/mmdrepository.{json|jsonp}`
   + Method: GET
   + Result: the whole meta-metadata repository (repository of wrappers) as a serialized JSON object
 
-
-**`/BigSemanticsService/wrapper.{json|jsonp}`, `/BigSemanticsService/mmd.{json|jsonp}`**
+▶ `/BigSemanticsService/wrapper.{json|jsonp}`, `/BigSemanticsService/mmd.{json|jsonp}`
   + Method: GET
   + Query parameters:
     + `name`: The name of the wrapper you want
     + `url`, `uri`: The URL of the web resource that you want a wrapper for
   + Result: the target wrapper as a serialized JSON object
 
-
-**`/BigSemanticsService/metadata.{json|jsonp}`**
+▶ `/BigSemanticsService/metadata.{json|jsonp}`
   + Method: GET
   + Query parameters:
     + `url`, `uri`: The URL of the web resource that you want metadata for
