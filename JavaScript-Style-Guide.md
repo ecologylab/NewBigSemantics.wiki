@@ -863,9 +863,11 @@
 
 ## Lines
 
-  - Line width should be within 100.
+  - Line width should be within 80 as possible as you can.
+    Shorter lines are usually more readable and more friendly to
+    people working with small screens, such as on a laptop.
 
-  - For long lines, find a meaningful way to break it into multiple lines.
+  - For long lines, try to find a meaningful way to break it down into multiple, short lines.
 
     ```javascript
     // bad
