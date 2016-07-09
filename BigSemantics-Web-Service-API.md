@@ -2,7 +2,7 @@ This document explains the BigSemantics Web Service API.
 
 **Note: In practice, you should use BigSemantics provided client library to communicate with a BigSemantics web service instance if possible, to keep things simple and stupid.**
 
-# Formats and common request parameters
+## Formats and common request parameters
 
 For each API endpoint, we support 2 formats: ```json``` and ```jsonp```:
 
@@ -47,7 +47,7 @@ We recommend adding the following query parameters to your request when appropri
 These parameters generally will not change the behavior of the service, but will be reflected in the response, so that you can better decide what to do with the response.
 
 
-# Response data structure
+## Response data structure
 
 For all request, response should contain a serialized JSON object, with the following fields:
 
@@ -56,7 +56,7 @@ For all request, response should contain a serialized JSON object, with the foll
 - ```repository```, ```wrapper```, or ```semantics```: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
 
 
-# All API endpoint
+## All API endpoint
 
 * ```/BigSemanticsService/repository.{json|jsonp}```
   + Alternative: ```/BigSemanticsService/mmdrepository.{json|jsonp}```
