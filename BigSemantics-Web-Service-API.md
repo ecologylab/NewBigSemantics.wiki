@@ -71,7 +71,7 @@ For all request, response should contain a serialized JSON object, with the foll
   + Result: the target wrapper as a serialized JSON object
 
 
-* ```/BigSemanticsService/metadata.{json|jsonp}```, ```/BigSemanticsService/semantics.{json|jsonp}```
+* ```/BigSemanticsService/metadata.{json|jsonp}```
   + Method: GET
   + Query parameters:
     - ```url``` The URL of the web resource that you want metadata for
