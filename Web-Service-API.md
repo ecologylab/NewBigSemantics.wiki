@@ -46,7 +46,7 @@ For all request, response should contain a serialized JSON object, with the foll
 
 - `id`: The task ID assigned by the service. Can be used e.g. to query task-specific logs
 - `request`: Information about the request, e.g. `aid`, `uid`, `sid`, and `rid` if they exist in the request
-- `repository`, `wrapper`, or `semantics`: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
+- `repository`, `wrapper`, or `metadata`: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
 
 
 ## All API endpoints
