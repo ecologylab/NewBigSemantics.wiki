@@ -616,9 +616,9 @@
     }
     ```
 
-  - (Module-level comment) Use comment at the beginning of each module to explain what is the purpose of this module, what main classes it has, and/or example usage.
+  - **Module-level comment**: Use comment at the beginning of each module to explain what is the purpose of this module, what main classes it has, and/or example usage.
 
-  - (Class, method, and function-level comment) Comment on each class and important methods and functions. Explain the purpose. For classes, also explain the role and responsibility, how it relates to other classes, etc. For methods and functions, also explain the pre-condition, post-condition, parameters, and return value. Use [JSDoc](http://usejsdoc.org/).
+  - **Class, method, and function-level comment**: Comment on each class and important methods and functions. Explain the purpose. For classes, also explain the role and responsibility, how it relates to other classes, etc. For methods and functions, also explain the pre-condition, post-condition, parameters, and return value. Use [JSDoc](http://usejsdoc.org/).
 
   - Prefixing your comments with `FIXME` or `TODO` helps other developers quickly understand if you're pointing out a problem that needs to be revisited, or if you're suggesting a solution to the problem that needs to be implemented. These are different than regular comments because they are actionable. The actions are `FIXME -- need to figure this out` or `TODO -- need to implement`.
 
