@@ -45,7 +45,11 @@ These parameters generally will not change the behavior of the service, but will
 For all request, response should contain a serialized JSON object, with the following fields:
 
 - `id`: The task ID assigned by the service. Can be used e.g. to query task-specific logs
-- `request`: Information about the request, e.g. `aid`, `uid`, `sid`, and `rid` if they exist in the request
+- `request`: Additional information if sent by the client and received along the request (as query parameters). This includes:
+  - `appId`
+  - `userId`
+  - `sessionId`
+  - `reqId`
 - `repository`, `wrapper`, or `metadata`: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
 
 
