@@ -16,24 +16,24 @@ This document outlines roadmap for BigSemantics.
 
 ## Alpha 2 release
 
-  - Wrapper development support
-  - Improve logging coverage
-  - Web service + dashboard interface for viewing logs (by task / worker) and statistics
+  - Address remaining extractor issues. This includes:
+    - Migrate to a complete async version
+    - Fix inherited XPath issue (this eventually goes back into the Java inheritance)
+  - Development support for:
+    - BigSemantics users
+    - Wrapper authors
+    - BigSemantics internal developers
   - Cache integration
+  - Web service + dashboard interface for viewing logs (by task / worker) and statistics
   - Distributed downloader network performance tuning
-  - Improvement of documentation
-
-## Alpha 3 release
-
-  - Extractor pipeline integration, including microdata extractor
-  - Potential PhantomJS fault tolerance issues
-  - Meta-metadata repository hosting and inheritance as a web service
-  - Improvement of documentation
 
 ## Beta release
 
-TBD
+  - Meta-metadata repository hosting and inheritance as a web service
+  - Extractor pipeline integration, including microdata extractor
+  - Documentation
 
-## Future release
+## Future releases
 
-  - Migration BigSemantics core to TypeScript
+  - Migrate BigSemantics core (current /BSJS/bsjsCore) to TypeScript
+  - Migrate BigSemanticsJava to TypeScript
