@@ -5,7 +5,7 @@ This document outlines roadmap for BigSemantics.
 ## Alpha 1 release
 
   - Features:
-    - [Web service](#TODO) for getting meta-metadata and extracting metadata, on Node.js
+    - [Web service](Web-Service-API) for getting meta-metadata and extracting metadata, on Node.js
     - PhantomJS based metadata extraction + unit test coverage
     - Capability of using a distributed downloader network to improve throughput
   - Documentation:
