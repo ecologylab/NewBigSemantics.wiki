@@ -18,20 +18,21 @@ This document outlines roadmap for BigSemantics.
 
   - Address remaining extractor issues. This includes:
     - Migrate to a complete async version
+    - Filter extracted URLs using location filters. This can only be correctly done with
+      a completely async version of the extractor
     - Fix inherited XPath issue (this eventually goes back into the Java inheritance)
-  - Development support for:
-    - BigSemantics users
-    - Wrapper authors
-    - BigSemantics internal developers
-  - Cache integration
   - Web service + dashboard interface for viewing logs (by task / worker) and statistics
+  - Cache integration
   - Distributed downloader network performance tuning
 
 ## Beta release
 
   - Meta-metadata repository hosting and inheritance as a web service
   - Extractor pipeline integration, including microdata extractor
-  - Documentation
+  - Development support for:
+    - BigSemantics users: API doc, examples.
+    - Wrapper authors
+    - BigSemantics internal developers
 
 ## Future releases
 
