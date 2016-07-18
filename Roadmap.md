@@ -29,6 +29,7 @@ This document outlines roadmap for BigSemantics.
 
   - Meta-metadata repository hosting and inheritance as a web service
   - Extractor pipeline integration, including microdata extractor
+  - Continuous integration and deployment tools
   - Development support for:
     - BigSemantics users: API doc, examples.
     - Wrapper authors
