@@ -26,7 +26,7 @@ interface CachedDoc {
 An example:
 
 ```javascript
-{
+var doc = {
   id: "abcdefg000",
   location: "http://dl.acm.org/somearticleid",
 
