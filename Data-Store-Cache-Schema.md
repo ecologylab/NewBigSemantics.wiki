@@ -15,7 +15,7 @@ interface CachedDoc {
   resources?: {
     relation: string;         // a description of how this resource relates to the main document
     location: string;         // url to the resource at its origin
-    modified: Date;           // when the resource is modified *at its origin*
+    modified: Date;           // when the resource is modified *at its origin*, e.g. using the Last-Modified header
     accessed: Date;           // when the resource is accessed, including for detecting if it is modified
     cached: Date;             // when the resource is cached
     cached_location: string;  // where to look for the cached resource
