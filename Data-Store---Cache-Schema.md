@@ -8,7 +8,7 @@ interface CachedDoc {
   // the following 4 fields should be all null, or none of them is null
   meta_metadata_name?: string;  // the name of the meta-metadata used for extraction
   meta_metadata_hash?: string;  // hash, used to detect stale meta-metadata
-  metadata?: Metadata;          // metadata object, if extraction was done
+  metadata?: Metadata;          // metadata object (wrapped), if extraction was done
   modified?: Date;              // when the metadata object is modified
 
   // resources associated with this document
