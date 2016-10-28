@@ -6,9 +6,9 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
 3. Each renderer implementation must have a ```render()``` method, which takes the following arguments:
 
-    - ```metadataRecord``` (required)
+    - ```data``` (required)
         - ```metadata``` (required): the (wrapped) metadata instance
-        - ```mmd``` (optional): the corresponding meta-metadata
+        - ```mmd``` (required): the corresponding meta-metadata
         - ```origin``` (optional): a string indicating the origin of the metadata
     - ```options``` (optional): for future extensibility
     - ```expandCallback``` (optional): See below on expansion callback
@@ -21,7 +21,7 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
         - ```linkedLocation``` (required)
         - ```options``` (optional): for future extensibility
 
-    ```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance. The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
+    ```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance, along with meta-metadata and origin (if needed by further rendering). The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
 
     (If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
 
@@ -37,19 +37,19 @@ The ```Renderer``` interface in TypeScript (this is just to help understand, not
 
 ```typescript
 interface Renderer {
-    render(metadataRecord: MetadataRecord,
+    render(data: MetadataRecord,
            options?: any,  // question mark means optional
            expandCallback?: ExpandCallback): void;
 }
 
 interface MetadataRecord {
     metadata: TypedMetadata;
-    mmd?: MetaMetadata;
+    mmd: MetaMetadata;
     origin?: string;
 }
 
 interface ExpandCallback {
-    (linkedLocation: string, options?: any): Promise<TypedMetadata>;
+    (linkedLocation: string, options?: any): Promise<MetadataRecord>;
 }
 ```
 
@@ -88,11 +88,11 @@ bigsemantics
 // render metadata with expansion support:
 var expandCallback = function(expandLocation) {
     return bigsemantics
-               .loadMetadata(expandLocation)
+               .loadMetadata(expandLocation, { includeMmdInResult: true })
                .then(function(result) {
                    cacheExtractionResult(result); // if you want to do your own caching
-                   return result.metadata;        // loadMetadata() returns an object that can contain metadata and mmd
-               }); // return value is a Promise of result.metadata
+                   return result;                 // loadMetadata() returns an object that can contain metadata and mmd
+               }); // return value is a Promise of result
 }
 bigsemantics
     .loadAndRenderMetadata(location, null, expandCallback) // load and render; null is for options
