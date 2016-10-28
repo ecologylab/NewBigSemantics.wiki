@@ -13,17 +13,17 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
     - ```options``` (optional): for future extensibility
     - ```expandCallback``` (optional): See below on expansion callback
 
-The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
+    The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
 
-**On the expansion callback**:
+    **On the expansion callback**:
 
-```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. It takes the following arguments:
-    - ```linkedLocation``` (required)
-    - ```options``` (optional): for future extensibility
+    ```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. It takes the following arguments:
+        - ```linkedLocation``` (required)
+        - ```options``` (optional): for future extensibility
 
-```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance. The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
+    ```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance. The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
 
-(If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
+    (If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
 
 
 
