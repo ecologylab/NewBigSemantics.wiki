@@ -11,7 +11,7 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
         - ```mmd``` (required): the corresponding meta-metadata
         - ```origin``` (optional): a string indicating the origin of the metadata
     - ```options``` (optional): for future extensibility
-    - ```expandCallback``` (optional): See below on expansion callback
+    - ```expandCallback``` (optional): see below on expansion callback
 
     The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
 
