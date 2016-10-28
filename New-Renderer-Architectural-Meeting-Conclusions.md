@@ -27,9 +27,7 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
 
 
-4. Each renderer implementation should provide a property ```name```, which will be used for matching with what's specified in the meta-metadata.
-
-5. At this moment different teams will work on their own Renderer implementation, e.g. TobbyCat, TweetBubble, and Mink. Yet each team should conform to the same interface. In practice, for each rendering, one renderer will be picked according to what's specified in the meta-metadata.
+4. At this moment different teams will work on their own Renderer implementation, e.g. TobbyCat, TweetBubble, and Mink. Yet each team should conform to the same interface. In practice, for each rendering, one renderer will be picked according to what's specified in the meta-metadata.
 
 
 
@@ -39,7 +37,6 @@ The ```Renderer``` interface in TypeScript (this is just to help understand, not
 
 ```typescript
 interface Renderer {
-    name: string;
     render(metadataRecord: MetadataRecord,
            options?: any,  // question mark means optional
            expandCallback?: ExpandCallback): void;
