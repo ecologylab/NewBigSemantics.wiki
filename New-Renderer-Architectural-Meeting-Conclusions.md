@@ -15,6 +15,8 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
 The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
 
+**On the expansion callback**:
+
 ```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. It takes the following arguments:
     - ```linkedLocation``` (required)
     - ```options``` (optional): for future extensibility
@@ -31,7 +33,7 @@ The ```renderer()``` method returns a container Element (e.g. a ```<div>```) tha
 
 
 
-## If write in TypeScript
+## In TypeScript
 
 The ```Renderer``` interface in TypeScript (this is just to help understand, not meaning that you have to use TypeScript):
 
