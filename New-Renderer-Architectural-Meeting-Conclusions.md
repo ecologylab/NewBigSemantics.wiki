@@ -67,12 +67,12 @@ var bsoptions = {
     serviceBase: 'https://api.ecologylab.net/BigSemanticsService',
 };
 var bscomponents = {
-    // omitted: add downloaders, extractors
     renderers: { // renderer name => renderer instance
         base: new BaseRenderer(),
         twitter: new TwitterRenderer(),
         mink: new MinkRenderer(),
-    }
+    },
+    // you can also specify cache, downloaders, extractors, etc
 };
 bigsemantics.initialize(bsoptions, bscomponents);
 ```
