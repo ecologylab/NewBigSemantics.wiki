@@ -87,9 +87,9 @@ bigsemantics
 var expandCallback = function(expandLocation) {
     return bigsemantics
                .loadMetadata(expandLocation, { includeMmdInResult: true })
-               .then(function(result) {
-                   cacheExtractionResult(result); // if you want to do your own caching
-                   return result;                 // loadMetadata() returns an object that can contain metadata and mmd
+               .then(function(result) {            // loadMetadata() returns an object that contains metadata and mmd
+                   cacheMetadata(result.metadata); // if you want to do your own caching
+                   return result;
                }); // return value is a Promise of result
 }
 bigsemantics
