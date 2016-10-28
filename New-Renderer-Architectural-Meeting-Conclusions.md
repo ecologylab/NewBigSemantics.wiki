@@ -18,6 +18,10 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
 (If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
 
+The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
+
+## If write in TypeScript
+
 The ```Renderer``` interface in TypeScript (this is just to help understand, not meaning that you have to use TypeScript):
 
 ```typescript
@@ -36,4 +40,45 @@ interface MetadataRecord {
 interface ExpandCallback {
     (linkedLocation: string, options?: any): Promise<TypedMetadata>;
 }
+```
+
+## Playing with the New BigSemantics API
+
+Also, I'm considering providing a convenient method on the new BigSemantics API to load and render a metadata. This new method has to be async, because loading metadata can be async. An example:
+
+```javascript
+var bigsemantics = new BSWebApp();
+
+var bsoptions = {
+    serviceBase: 'https://api.ecologylab.net/BigSemanticsService',
+};
+var bscomponents = {
+    // omitted: add downloaders, extractors
+    renderers: {
+        base: new BaseRenderer(),
+        twitter: new TwitterRenderer(),
+        mink: new MinkRenderer(),
+    }
+};
+bigsemantics.initialize(bsoptions, bscomponents);
+
+// render metadata without expansion support:
+bigsemantics.loadAndRenderMetadata(location).then(function(renderingContainer) {
+    renderingSpace.appendChild(renderingContainer);
+});
+
+// render metadata with expansion support:
+var expandCallback = function(expandLocation) {
+    return bigsemantics
+               .loadMetadata(expandLocation)
+               .then(function(result) {
+                   cacheExtractionResult(result); // if you want to do your own caching
+                   return result.metadata;        // loadMetadata() returns an object that can contain metadata and mmd
+               }); // the result is a Promise of result.metadata
+}
+bigsemantics
+    .loadAndRenderMetadata(location, null, expandCallback) // load and render; null is for the options object
+    .then(function(renderingContainer) {                   // when rendering is done
+        renderingSpace.appendChild(renderingContainer);
+    });
 ```
