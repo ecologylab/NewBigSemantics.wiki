@@ -8,17 +8,22 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
     - ```metadataRecord``` (required)
         - ```metadata``` (required): the (wrapped) metadata instance
-        - ```mmd``` (required): the corresponding meta-metadata
+        - ```mmd``` (optional): the corresponding meta-metadata
         - ```origin``` (optional): a string indicating the origin of the metadata
     - ```options``` (optional): for future extensibility
-    - ```expandCallback``` (optional): a callback function that will be called when the user expands a linked metadata. If not provided, expansion It takes the following arguments:
-        - ```linkedLocation``` (required)
-        - ```options``` (optional): for future extensibility
-        - should return a Promise of the expanded metadata instance. The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved
+    - ```expandCallback``` (optional): See below on expansion callback
+
+The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
+
+```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. It takes the following arguments:
+    - ```linkedLocation``` (required)
+    - ```options``` (optional): for future extensibility
+
+```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance. The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
 
 (If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
 
-The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
+
 
 4. Each renderer implementation should provide a property ```name```, which will be used for matching with what's specified in the meta-metadata.
 
@@ -32,6 +37,7 @@ The ```Renderer``` interface in TypeScript (this is just to help understand, not
 
 ```typescript
 interface Renderer {
+    name: string;
     render(metadataRecord: MetadataRecord,
            options?: any,  // question mark means optional
            expandCallback?: ExpandCallback): void;
@@ -39,7 +45,7 @@ interface Renderer {
 
 interface MetadataRecord {
     metadata: TypedMetadata;
-    mmd: MetaMetadata;
+    mmd?: MetaMetadata;
     origin?: string;
 }
 
