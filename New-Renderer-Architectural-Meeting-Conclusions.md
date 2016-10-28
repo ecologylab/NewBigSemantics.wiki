@@ -4,7 +4,7 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
 
 2. The renderer is responsible for rendering not only individual metadata instances, but also relationships among instances (such as the initial instance and expanded instances). In other words, the render controls the whole metadata rendering space.
 
-3. Each renderer implementation must have a ```render()``` method, which takes the following arguments:
+3. Each renderer implementation must have a ```render()``` method, with following arguments and returned value:
 
     - ```data``` (required)
         - ```metadata``` (required): the (wrapped) metadata instance
@@ -12,16 +12,14 @@ The BigSemantics, TweetBubble, and LiveMÂCHÉ teams agreed on:
         - ```origin``` (optional): a string indicating the origin of the metadata
     - ```options``` (optional): for future extensibility
     - ```expandCallback``` (optional): see below on expansion callback
-
-    The ```renderer()``` method returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
+    - returns a container Element (e.g. a ```<div>```) that contains the metadata rendering.
 
     **On the expansion callback**:
 
-    ```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. It takes the following arguments:
+    ```expandCallback``` is a callback function that will be called when the user expands a linked metadata. If not provided, expansion will be disabled. Arguments and returned value:
         - ```linkedLocation``` (required)
         - ```options``` (optional): for future extensibility
-
-    ```expandCallback``` should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance, along with meta-metadata and origin (if needed by further rendering). The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
+        - returns a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) of the expanded metadata instance, along with meta-metadata and origin (if needed by further rendering). The application is responsible for requesting for the expanded metadata instance and returning this Promise. The renderer will use this Promise to update the rendering, once it is resolved.
 
     (If you are not familiar with Promise, just think of as a value in the future, and you get the value by calling its ```then()``` method which takes a callback to receive the value. I would like to use Promise because it makes error handling and reporting so much easier, and unlike async / await, it requires only minor changes to existing code)
 
