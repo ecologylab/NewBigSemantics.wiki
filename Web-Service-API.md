@@ -33,6 +33,7 @@ getMetadata('http://www.google.com', 'log');
 We recommend adding the following query parameters to your request when appropriate:
 
   - `aid`: Application ID, e.g. `ideamache`
+  - `aver`: Application version, e.g. `1.2.1`
   - `uid`: User ID, e.g. `alice`
   - `sid`: Session ID, usually a hash string
   - `rid`: Request ID, usually a hash string
@@ -47,6 +48,7 @@ For all request, response should contain a serialized JSON object, with the foll
 - `id`: The task ID assigned by the service. Can be used e.g. to query task-specific logs
 - `request`: Additional information if sent by the client and received along the request (as query parameters). This includes:
   - `appId`
+  - `appVer`
   - `userId`
   - `sessionId`
   - `reqId`
