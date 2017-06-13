@@ -11,12 +11,12 @@ For each API endpoint, we support 2 formats: `json` and `jsonp`:
   - When `jsonp` is used, you can include a query parameter `callback` in your request to specify the name of a callback function. When the request is correctly handled, the response will wrap the serialized JSON object as the first argument to the callback function. For example:
 
 ```javascript
-var serviceBase = 'http://myhost/BigSemanticsService/';
+var serviceBase = 'http://myhost/BigSemanticsService/v3/';
 
 function getMetadata(url, callbackName) {
   var encodedUrl = encodeURIComponent(url);
-  var requestUrl = serviceBase + 'metadata.jsonp?aid=' + appId
-                   + '&amp;rid=' + getUUID()
+  var requestUrl = serviceBase + 'metadata.json?aid=' + appId
+                   + '&amp;appVer=' + appVer
                    + '&amp;calback=' + callbackName
                    + '&amp;url=' + encodeUrl;
   var requestElement = document.createElement('script');
@@ -30,13 +30,14 @@ function log(result) {
 getMetadata('http://www.google.com', 'log');
 ```
 
-We recommend adding the following query parameters to your request when appropriate:
+**Note: We recommend using the JSON API with `XMLHttpRequest`, rather than the JSONP API.**
+
+You can attach the following query parameters to your request:
 
   - `aid`: Application ID, e.g. `ideamache`
   - `aver`: Application version, e.g. `1.2.1`
   - `uid`: User ID, e.g. `alice`
   - `sid`: Session ID, usually a hash string
-  - `rid`: Request ID, usually a hash string
 
 These parameters generally will not change the behavior of the service, but will be reflected in the response, so that you can better decide what to do with the response.
 
@@ -51,7 +52,6 @@ For all request, response should contain a serialized JSON object, with the foll
   - `appVer`
   - `userId`
   - `sessionId`
-  - `reqId`
 - `repository`, `wrapper`, or `metadata`: The result. Different field names are for different types of result; see below. **In most cases, you will need to use [s.im.pl.](simpl) to deserialize the result, to correctly handle cyclic references.**
 
 
